@@ -85,7 +85,7 @@ Build dosyaları `dist/` klasöründe oluşturulacaktır.
 
 ## 🌐 Canlı Demo
 
-[Netlify'da Görüntüle](#) (Link eklenecek)
+[Netlify'da Görüntüle](#) (https://wonderful-choux-f7e55f.netlify.app//)
 
 ## 👨‍💻 Geliştirici
 
