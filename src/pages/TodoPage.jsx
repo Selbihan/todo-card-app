@@ -3,25 +3,18 @@ import TodoForm from '../components/TodoForm';
 import TodoItem from '../components/TodoItem';
 import { CheckCircle2, Circle } from 'lucide-react';
 
-/**
- * TodoPage - Ana todo uygulaması sayfası
- * 
- * Bu komponent tüm todo mantığını yönetir:
- * - Todo listesini tutar
- * - Yeni todo ekler
- * - Todo'ları siler
- * - Todo'ları tamamlanmış olarak işaretler
- * - Local storage'a kaydeder (tarayıcı kapansa bile veriler kaybolmaz)
- */
 const TodoPage = () => {
-  // useState: Todos listesini tutar
+  // useState: Todo listesini tutar
   const [todos, setTodos] = useState([]);
   
   // Filtre durumu: 'all', 'active', veya 'completed'
   const [filter, setFilter] = useState('all');
+  
+  // Düzenlenen todo'yu tutar
+  const [editingTodo, setEditingTodo] = useState(null);
 
   /**
-   * useEffect: Komponent ilk yüklendiğinde çalışır
+   * useEffect: Component ilk yüklendiğinde çalışır
    * Local storage'dan kaydedilmiş todo'ları yükler
    */
   useEffect(() => {
@@ -39,15 +32,40 @@ const TodoPage = () => {
   }, [todos]);
 
   /**
-   * Yeni todo ekler
+   * Yeni todo ekler veya mevcut todo'yu günceller
    */
   const addTodo = (text) => {
-    const newTodo = {
-      id: Date.now(), // Benzersiz ID için zaman damgası kullanıyoruz
-      text: text,
-      completed: false,
-    };
-    setTodos([newTodo, ...todos]); // Yeni todo'yu listenin başına ekle
+    if (editingTodo) {
+      // Düzenleme modu - mevcut todo'yu güncelle
+      setTodos(
+        todos.map((todo) =>
+          todo.id === editingTodo.id ? { ...todo, text: text } : todo
+        )
+      );
+      setEditingTodo(null); // Düzenleme modundan çık
+    } else {
+      // Yeni todo ekleme
+      const newTodo = {
+        id: Date.now(), // Benzersiz ID için zaman damgası kullanıyoruz
+        text: text,
+        completed: false,
+      };
+      setTodos([newTodo, ...todos]); // Yeni todo'yu listenin başına ekle
+    }
+  };
+
+  /**
+   * Todo'yu düzenleme moduna alır
+   */
+  const editTodo = (todo) => {
+    setEditingTodo(todo);
+  };
+
+  /**
+   * Düzenleme modundan çıkar
+   */
+  const cancelEdit = () => {
+    setEditingTodo(null);
   };
 
   /**
@@ -406,6 +424,25 @@ const TodoPage = () => {
           opacity: 0.6;
         }
 
+        .edit-button {
+          padding: 10px;
+          background: transparent;
+          border: none;
+          color: #adb5bd;
+          cursor: pointer;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .edit-button:hover {
+          background: rgba(102, 126, 234, 0.1);
+          color: #667eea;
+          transform: scale(1.1);
+        }
+
         .delete-button {
           padding: 10px;
           background: transparent;
@@ -501,7 +538,11 @@ const TodoPage = () => {
 
         {}
         <div className="form-container">
-          <TodoForm onAdd={addTodo} />
+          <TodoForm 
+            onAdd={addTodo} 
+            editingTodo={editingTodo}
+            onCancel={cancelEdit}
+          />
         </div>
 
         {}
@@ -553,6 +594,7 @@ const TodoPage = () => {
                 todo={todo}
                 onToggle={toggleTodo}
                 onDelete={deleteTodo}
+                onEdit={editTodo}
               />
             ))}
           </div>

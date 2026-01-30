@@ -1,15 +1,10 @@
 import React from 'react';
-import { Check, Trash2 } from 'lucide-react';
+import { Check, Trash2, Edit2 } from 'lucide-react';
 
 /**
  * TodoItem - Her bir todo öğesini gösterir
- * 
- * Props (dışarıdan gelen veriler):
- * - todo: Todo nesnesi (id, text, completed bilgilerini içerir)
- * - onToggle: Todo tamamlandı işaretlendiğinde çağrılır
- * - onDelete: Todo silindiğinde çağrılır
  */
-const TodoItem = ({ todo, onToggle, onDelete }) => {
+const TodoItem = ({ todo, onToggle, onDelete, onEdit }) => {
   return (
     <div 
       className="todo-item"
@@ -17,9 +12,9 @@ const TodoItem = ({ todo, onToggle, onDelete }) => {
         animationDelay: `${Math.random() * 0.2}s`
       }}
     >
-      {/* Sol taraf - Checkbox ve metin */}
+      {}
       <div className="todo-content">
-        {/* Tamamlanma butonu */}
+        {}
         <button
           onClick={() => onToggle(todo.id)}
           className={`check-button ${todo.completed ? 'checked' : ''}`}
@@ -28,20 +23,34 @@ const TodoItem = ({ todo, onToggle, onDelete }) => {
           {todo.completed && <Check size={16} strokeWidth={3} />}
         </button>
         
-        {/* Todo metni */}
+        {}
         <span className={`todo-text ${todo.completed ? 'completed' : ''}`}>
           {todo.text}
         </span>
       </div>
       
-      {/* Sil butonu */}
-      <button
-        onClick={() => onDelete(todo.id)}
-        className="delete-button"
-        aria-label="Sil"
-      >
-        <Trash2 size={18} />
-      </button>
+      {/* Sağ taraf - Düzenle ve Sil butonları */}
+      <div style={{ display: 'flex', gap: '8px' }}>
+        {/* Düzenle butonu */}
+        <button
+          onClick={() => onEdit(todo)}
+          className="edit-button"
+          aria-label="Düzenle"
+          title="Düzenle"
+        >
+          <Edit2 size={18} />
+        </button>
+        
+        {/* Sil butonu */}
+        <button
+          onClick={() => onDelete(todo.id)}
+          className="delete-button"
+          aria-label="Sil"
+          title="Sil"
+        >
+          <Trash2 size={18} />
+        </button>
+      </div>
     </div>
   );
 };
